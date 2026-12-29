@@ -1,0 +1,21 @@
+*.pyc
+*.pyc.*
+__pycache__/
+.pydevproject
+.project
+.settings
+Thumbs.db
+.vs
+.vscode
+.venv/
+.venv-win-build/
+*.pyo
+build/dist
+build/dist*/
+build/tmp
+build/output
+build/tools/
+artifacts/
+# Portable LilyPond distributions used when building the installer
+lilypond/
+lilypond-*/

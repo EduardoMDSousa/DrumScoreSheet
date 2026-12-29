@@ -1,0 +1,127 @@
+# DrumScoreSheet Roadmap & Working Memory
+
+This file is the project's working memory. It records what has been done, how
+to rebuild and verify the application, and what is still pending, so work can
+be resumed quickly after long gaps or interrupted chats.
+
+- Version: `1.0.0` (`VERSION` and `src/DBVersionNum.py` must match)
+- Repository: <https://github.com/EduardoMDSousa/DrumScoreSheet>
+- Base: fork of [DrumBurp](https://github.com/Whatang/DrumBurp) by Michael Thomas
+  (GPLv3; the `.brp` score format is kept compatible)
+- Branding: application titles and dialogs carry **(By Ed3DTech)** after the
+  application name (see "Branding" below)
+
+## How to resume work
+
+1. Read this file top to bottom.
+2. Read `README.md` (what the app does) and `BUILDING.md` (how it is built).
+3. Source layout:
+   - `src/DrumScoreSheet.py` — entry point (GUI + CLI: `--export`,
+     `--transcribe`, `--check-lilypond`, `--check-fonts`, `--pyinstaller-test`,
+     `--language`)
+   - `src/DBVersion.py` — `APPNAME = "DrumScoreSheet"`, version helpers
+   - `src/ProjectInfo.py` — all URLs shown inside the application
+   - `src/Data/` — score model, serializer, MIDI/audio import
+   - `src/GUI/` — Qt window/dialogs (`DBMainwindow.py` is the main window),
+     `DBFonts.py` (bundled fonts), `DBTheme.py` (light/dark/auto theme),
+     `DBAutosave.py` (autosave)
+   - `src/Notation/` — ASCII export and LilyPond export; `lilypond.py` also
+     contains `findLilyPath()` (bundled-first LilyPond detection)
+   - `src/i18n/` — Qt `.ts`/`.qm` translations (`en`, `es`, `de`, `zh_TW`,
+     `pt_PT`; pt_PT is the default on Portuguese systems)
+   - `src/test/` — unit tests (`unittest discover -s src\test`)
+   - `build/` — PyInstaller + NSIS build scripts (`build_windows.ps1`,
+     `fetch_lilypond.ps1`, `DrumScoreSheet.nsi`), `build/output` holds the
+     installer
+   - `lilypond-2.26.0/` — portable LilyPond used by the Windows build
+4. Run from source: `run-drumscoresheet.bat` (Windows) /
+   `./run-drumscoresheet.sh` (Linux/macOS).
+
+## Feature status
+
+- [x] DrumBurp fork renamed to DrumScoreSheet (app name, icons, file names,
+  translation contexts).
+- [x] `.brp` score format compatibility kept.
+- [x] Windows installer with bundled Python (PyInstaller) and bundled portable
+  LilyPond (`lilypond\` next to the executable) — no external installs needed.
+- [x] Bundled fonts (11) loaded via `GUI/DBFonts.py`; `--check-fonts` verifies
+  them.
+- [x] LilyPond detection order: bundled folder, repository folder, standard
+  Windows install paths, `PATH` (see `README.md`); `--check-lilypond` reports
+  the path.
+- [x] Portuguese (pt_PT) UI translation, auto-selected on a Portuguese system.
+- [x] Light / dark / auto theme (`GUI/DBTheme.py`).
+- [x] Autosave + `<file>.brp.bak` backup before overwriting.
+- [x] MIDI import (**File → Import MIDI...**), Audio import (**File → Import
+  Audio...**, experimental), CLI export (`--export pdf|ps|png|txt|mid`),
+  CLI transcription (`--transcribe`).
+- [x] Unit tests in `src/test/` (including i18n, theme, autosave, CLI export,
+  MIDI/audio import).
+- [x] GitHub Actions workflow `.github/workflows/build.yml` (Windows installer
+  with LilyPond, Linux binary, macOS zip; downloads LilyPond with
+  `build/fetch_lilypond.ps1`).
+
+## Branding (By Ed3DTech)
+
+The watermark is appended **outside** `self.tr(...)` so translations are kept
+(no `.ts` changes needed):
+
+- `src/DrumScoreSheet.py` — initial main-window title
+  (`DrumScoreSheet v1.0.0 (By Ed3DTech)`)
+- `src/GUI/DBMainwindow.py` `updateStatus()` — main-window title with/without a
+  file; inserted before the `[*]` modified marker:
+  `DrumScoreSheet v1.0.0 - Untitled (By Ed3DTech)[*]`
+- `src/GUI/DBStartupDialog.py` — welcome dialog:
+  `Bem-vindo ao DrumScoreSheet v1.0.0 (By Ed3DTech)` (pt_PT)
+- `src/GUI/DBInfoDialog.py` — About dialog:
+  `Informação do DrumScoreSheet v1.0.0 (By Ed3DTech)` (pt_PT)
+
+Do not translate "(By Ed3DTech)"; it is part of the brand.
+
+## Build (Windows)
+
+```powershell
+.\build\fetch_lilypond.ps1   # only if lilypond-2.26.0\ is missing
+.\build\build_windows.ps1    # PyInstaller + bundled LilyPond + NSIS installer
+```
+
+Requires: Python 3.11 venv (`.venv`), `lrelease` (PyQt5 tools), NSIS
+(`makensis`, `%LOCALAPPDATA%\nsis*` or `build\tools`). The installer is written
+to `build\output\DrumScoreSheet-<version>.0-setup.exe`.
+
+Verify the build:
+
+```powershell
+build\dist\DrumScoreSheet\DrumScoreSheet.exe --pyinstaller-test
+build\dist\DrumScoreSheet\DrumScoreSheet.exe --check-lilypond
+build\dist\DrumScoreSheet\DrumScoreSheet.exe --check-fonts
+build\dist\DrumScoreSheet\DrumScoreSheet.exe --export pdf Exemplos\<score>.brp
+```
+
+Unit tests:
+
+```powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m unittest discover -s src\test
+```
+
+## Changelog / session log
+
+### 2026-12-29
+- Added "(By Ed3DTech)" branding to main window, welcome dialog and About
+  dialog titles (translations preserved).
+- Created this `ROADMAP.md` working memory.
+- Final Windows build produced with bundled LilyPond 2.26.0.
+- Documented the differences from DrumBurp (fork features): new
+  `docs/wiki/Differences-from-DrumBurp.md`, linked from `docs/wiki/Home.md`,
+  `docs/index.md` and `README.md`.
+
+## Pending / next steps
+
+- [ ] Manual check: audio transcription quality tweaks on busy mixes
+  (`--isolate-percussion`).
+- [ ] Consider adding the manual page for the new CLI options if not already
+  documented in `docs/wiki/Command-Line-Export.md`.
+- [ ] Keep `VERSION` and `src/DBVersionNum.py` in sync on every release.
+- [ ] Put the working copy under Git (`git init -b main`) as described in
+  `BUILDING.md` and tag releases.
