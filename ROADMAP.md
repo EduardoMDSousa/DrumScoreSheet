@@ -128,6 +128,10 @@ $env:PYTHONPATH = "src"
 - Replaced the console keygen with a small GUI (`build/keygen_gui.py` →
   `build/Keygen.exe`): paste the computer code, click *Generate activation
   code*, the window stays open and has a *Copy activation code* button.
+- Added **(By Ed3DTech)** to the exported output: LilyPond tagline
+  (`Score created using DrumScoreSheet X.Y.Z (By Ed3DTech), engraved with…`)
+  and ASCII export header/footer (`Tabbed with DrumScoreSheet (By Ed3DTech),
+  a drum tab editor`); updated `testAsciiExport.py` and the score hash test.
 
 ## Pending / next steps
 

@@ -27,7 +27,7 @@ class TestExport(unittest.TestCase):
         settings = ASCIISettings()
         output = self.getOutput(score, settings)
         self.assertEqual(output,
-                         ['Tabbed with DrumScoreSheet, a drum tab editor',
+                         ['Tabbed with DrumScoreSheet (By Ed3DTech), a drum tab editor',
                           '',
                           'Title     : ',
                           'Artist    : ',
@@ -35,7 +35,7 @@ class TestExport(unittest.TestCase):
                           'Tabbed by : ',
                           'Date      : ' + self.exportDate,
                           '',
-                          'Tabbed with DrumScoreSheet, a drum tab editor'])
+                          'Tabbed with DrumScoreSheet (By Ed3DTech), a drum tab editor'])
 
     def testWithKit(self):
         score = Score()
@@ -45,7 +45,7 @@ class TestExport(unittest.TestCase):
         score.drumKit.addDrum(Drum.Drum("Crash", "Cr", "x"))
         output = self.getOutput(score, settings)
         self.assertEqual(output,
-                         ['Tabbed with DrumScoreSheet, a drum tab editor',
+                         ['Tabbed with DrumScoreSheet (By Ed3DTech), a drum tab editor',
                           '',
                           'Title     : ',
                           'Artist    : ',
@@ -56,7 +56,7 @@ class TestExport(unittest.TestCase):
                           'Cr - Crash',
                           'Hh - HiHat',
                           '',
-                          'Tabbed with DrumScoreSheet, a drum tab editor'])
+                          'Tabbed with DrumScoreSheet (By Ed3DTech), a drum tab editor'])
 
     def testSingleMeasure(self):
         score = Score()
@@ -69,7 +69,7 @@ class TestExport(unittest.TestCase):
         score.insertMeasureByIndex(16, counter=counter)
         output = self.getOutput(score, settings)
         self.assertEqual(output,
-                         ['Tabbed with DrumScoreSheet, a drum tab editor',
+                         ['Tabbed with DrumScoreSheet (By Ed3DTech), a drum tab editor',
                           '',
                           'Title     : ',
                           'Artist    : ',
@@ -84,7 +84,7 @@ class TestExport(unittest.TestCase):
                           'Hh|----------------|',
                           '   1e+a2e+a3e+a4e+a ',
                           '',
-                          'Tabbed with DrumScoreSheet, a drum tab editor'])
+                          'Tabbed with DrumScoreSheet (By Ed3DTech), a drum tab editor'])
 
     def testMultiMeasures(self):
         score = Score()
@@ -102,7 +102,7 @@ class TestExport(unittest.TestCase):
         score.addNote(NotePosition(0, 2, 0, 0), "z")
         output = self.getOutput(score, settings)
         self.assertEqual(output,
-                         ['Tabbed with DrumScoreSheet, a drum tab editor',
+                         ['Tabbed with DrumScoreSheet (By Ed3DTech), a drum tab editor',
                           '',
                           'Title     : ',
                           'Artist    : ',
@@ -117,7 +117,7 @@ class TestExport(unittest.TestCase):
                           'Hh|x---------------|y---------------|z---------------|',
                           '   1e+a2e+a3e+a4e+a 1e+a2e+a3e+a4e+a 1e+a2e+a3e+a4e+a ',
                           '',
-                          'Tabbed with DrumScoreSheet, a drum tab editor'])
+                          'Tabbed with DrumScoreSheet (By Ed3DTech), a drum tab editor'])
 
     def testStaffs(self):
         score = Score()
@@ -136,7 +136,7 @@ class TestExport(unittest.TestCase):
         score.formatScore(40)
         output = self.getOutput(score, settings)
         self.assertEqual(output,
-                         ['Tabbed with DrumScoreSheet, a drum tab editor',
+                         ['Tabbed with DrumScoreSheet (By Ed3DTech), a drum tab editor',
                           '',
                           'Title     : ',
                           'Artist    : ',
@@ -155,7 +155,7 @@ class TestExport(unittest.TestCase):
                           'Hh|z---------------|',
                           '   1e+a2e+a3e+a4e+a ',
                           '',
-                          'Tabbed with DrumScoreSheet, a drum tab editor'])
+                          'Tabbed with DrumScoreSheet (By Ed3DTech), a drum tab editor'])
 
     def testSections(self):
         score = Score()
@@ -179,7 +179,7 @@ class TestExport(unittest.TestCase):
         score.formatScore(40)
         output = self.getOutput(score, settings)
         self.assertEqual(output,
-                         ['Tabbed with DrumScoreSheet, a drum tab editor',
+                         ['Tabbed with DrumScoreSheet (By Ed3DTech), a drum tab editor',
                           '',
                           'Title     : ',
                           'Artist    : ',
@@ -204,7 +204,7 @@ class TestExport(unittest.TestCase):
                           'Hh|z---------------|',
                           '   1e+a2e+a3e+a4e+a ',
                           '',
-                          'Tabbed with DrumScoreSheet, a drum tab editor'])
+                          'Tabbed with DrumScoreSheet (By Ed3DTech), a drum tab editor'])
 
     def testRepeats(self):
         score = Score()
@@ -225,7 +225,7 @@ class TestExport(unittest.TestCase):
         score.formatScore(40)
         output = self.getOutput(score, settings)
         self.assertEqual(output,
-                         ['Tabbed with DrumScoreSheet, a drum tab editor',
+                         ['Tabbed with DrumScoreSheet (By Ed3DTech), a drum tab editor',
                           '',
                           'Title     : ',
                           'Artist    : ',
@@ -245,7 +245,7 @@ class TestExport(unittest.TestCase):
                           'Hh|z---------------|',
                           '   1e+a2e+a3e+a4e+a ',
                           '',
-                          'Tabbed with DrumScoreSheet, a drum tab editor'])
+                          'Tabbed with DrumScoreSheet (By Ed3DTech), a drum tab editor'])
 
     def testAdjacentRepeats(self):
         score = Score()
@@ -269,7 +269,7 @@ class TestExport(unittest.TestCase):
         score.formatScore(40)
         output = self.getOutput(score, settings)
         self.assertEqual(output,
-                         ['Tabbed with DrumScoreSheet, a drum tab editor',
+                         ['Tabbed with DrumScoreSheet (By Ed3DTech), a drum tab editor',
                           '',
                           'Title     : ',
                           'Artist    : ',
@@ -289,7 +289,7 @@ class TestExport(unittest.TestCase):
                           'Hh|z---------------|',
                           '   1e+a2e+a3e+a4e+a ',
                           '',
-                          'Tabbed with DrumScoreSheet, a drum tab editor'])
+                          'Tabbed with DrumScoreSheet (By Ed3DTech), a drum tab editor'])
 
     def testAlternates(self):
         score = Score()
@@ -313,7 +313,7 @@ class TestExport(unittest.TestCase):
         score.formatScore(40)
         output = self.getOutput(score, settings)
         self.assertEqual(output,
-                         ['Tabbed with DrumScoreSheet, a drum tab editor',
+                         ['Tabbed with DrumScoreSheet (By Ed3DTech), a drum tab editor',
                           '',
                           'Title     : ',
                           'Artist    : ',
@@ -333,7 +333,7 @@ class TestExport(unittest.TestCase):
                           'Hh|z---------------|',
                           '   1e+a2e+a3e+a4e+a ',
                           '',
-                          'Tabbed with DrumScoreSheet, a drum tab editor'])
+                          'Tabbed with DrumScoreSheet (By Ed3DTech), a drum tab editor'])
 
     def testRepeatAcrossStaff(self):
         score = Score()
@@ -354,7 +354,7 @@ class TestExport(unittest.TestCase):
         score.formatScore(40)
         output = self.getOutput(score, settings)
         self.assertEqual(output,
-                         ['Tabbed with DrumScoreSheet, a drum tab editor',
+                         ['Tabbed with DrumScoreSheet (By Ed3DTech), a drum tab editor',
                           '',
                           'Title     : ',
                           'Artist    : ',
@@ -375,7 +375,7 @@ class TestExport(unittest.TestCase):
                           'Hh|z---------------|',
                           '   1e+a2e+a3e+a4e+a ',
                           '',
-                          'Tabbed with DrumScoreSheet, a drum tab editor'])
+                          'Tabbed with DrumScoreSheet (By Ed3DTech), a drum tab editor'])
 
 
 if __name__ == "__main__":

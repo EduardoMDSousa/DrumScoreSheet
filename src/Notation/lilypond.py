@@ -649,7 +649,7 @@ class LilypondScore(object):
     def _writeHeader(self):
         self.indenter('title = %s' % lilyString(self.scoreData.title))
         self.indenter(r'tagline = #(string-append "Score created using '
-                      'DrumScoreSheet %s, engraved with Lilypond " '
+                      'DrumScoreSheet %s (By Ed3DTech), engraved with Lilypond " '
                       '(lilypond-version))' % DB_VERSION)
         if self.scoreData.artistVisible:
             self.indenter('composer = %s' % lilyString(self.scoreData.artist))

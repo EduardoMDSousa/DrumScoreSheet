@@ -1127,7 +1127,7 @@ class TestHash(unittest.TestCase):
     def testEmpty(self):
         hashVal = self.score.hashScore()
         self.assertEqual(hashVal.hex(),
-                         "b96233556481c614ce277a0018889d6c")
+                         "f710eb2ca32b1a1e14468f5923ccf043")
 
 
 if __name__ == "__main__":

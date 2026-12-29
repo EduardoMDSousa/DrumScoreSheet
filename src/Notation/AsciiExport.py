@@ -332,7 +332,7 @@ class Exporter(object):
         asciiString = self._exportMusic(asciiString)
         kitString = self._exportKit()
         handle = StringIO()
-        print("Tabbed with DrumScoreSheet, "
+        print("Tabbed with DrumScoreSheet (By Ed3DTech), "
                           "a drum tab editor", file=handle)
         print("", file=handle)
         if self.settings.metadata:
@@ -346,7 +346,7 @@ class Exporter(object):
         for sString in asciiString:
             print(str(sString), file=handle)
         print("", file=handle)
-        print("Tabbed with DrumScoreSheet, "
+        print("Tabbed with DrumScoreSheet (By Ed3DTech), "
                           "a drum tab editor", file=handle)
         lines = handle.getvalue().splitlines()
         lastBlank = False
