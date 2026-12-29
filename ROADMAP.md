@@ -125,6 +125,9 @@ $env:PYTHONPATH = "src"
 - Added standalone `build/Keygen.exe` (PyInstaller, reads
   `activation_secret.txt` from its folder) and fixed `Run-Keygen.bat`
   (it pointed to `src\keygen.py` instead of `build\keygen.py`).
+- Replaced the console keygen with a small GUI (`build/keygen_gui.py` →
+  `build/Keygen.exe`): paste the computer code, click *Generate activation
+  code*, the window stays open and has a *Copy activation code* button.
 
 ## Pending / next steps
 
