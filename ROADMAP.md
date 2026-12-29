@@ -132,13 +132,30 @@ $env:PYTHONPATH = "src"
   (`Score created using DrumScoreSheet X.Y.Z (By Ed3DTech), engraved with…`)
   and ASCII export header/footer (`Tabbed with DrumScoreSheet (By Ed3DTech),
   a drum tab editor`); updated `testAsciiExport.py` and the score hash test.
+- GitHub Actions: the Windows build now reads the `DSS_ACTIVATION_SECRET`
+  repository secret (Settings → Secrets and variables → Actions) and writes
+  it to `build/activation_secret.txt` before packaging (step *Configure
+  activation code*). Without the secret the CI installer is unprotected.
+- GitHub Actions: the `release` job no longer depends on the macOS job
+  (`needs: [test_windows, test_linux]`, macOS artifact `continue-on-error`,
+  `fail_on_unmatched_files: false`). Reason: `brew install qt` fails on the
+  `macos-15-intel` runner — Homebrew no longer builds bottles for macOS
+  Intel. Windows + Linux assets are published; the macOS zip is skipped.
+- Release `v1.0.0` published by CI (`DrumScoreSheet 1.0.0`) with
+  `DrumScoreSheet-1.0.0.0-setup.exe` and the Linux `DrumScoreSheet` binary.
+- Installing codes: activation stored in QSettings under
+  `HKCU\Software\Whatang Software\DrumScoreSheet\Activation` (`Code`); delete
+  that subkey to make the app ask again.
 
 ## Pending / next steps
 
+- [ ] Fix the macOS build: replace `brew install qt` (no longer available for
+  Intel macOS runners) with another source of `lrelease` (e.g. `aqtinstall`)
+  or switch to an arm64 runner — then the macOS zip can be added to the
+  release again.
+- [ ] Add a short release description on GitHub (the release body is empty).
 - [ ] Manual check: audio transcription quality tweaks on busy mixes
   (`--isolate-percussion`).
 - [ ] Consider adding the manual page for the new CLI options if not already
   documented in `docs/wiki/Command-Line-Export.md`.
 - [ ] Keep `VERSION` and `src/DBVersionNum.py` in sync on every release.
-- [ ] Put the working copy under Git (`git init -b main`) as described in
-  `BUILDING.md` and tag releases.
