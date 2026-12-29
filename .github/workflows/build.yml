@@ -152,6 +152,18 @@ jobs:
           lrelease src\i18n\drumscoresheet_zh_TW.ts -qm src\i18n\drumscoresheet_zh_TW.qm
           lrelease src\i18n\drumscoresheet_pt_PT.ts -qm src\i18n\drumscoresheet_pt_PT.qm
 
+      - name: Configure activation code
+        shell: pwsh
+        env:
+          DSS_ACTIVATION_SECRET: ${{ secrets.DSS_ACTIVATION_SECRET }}
+        run: |
+          if ($env:DSS_ACTIVATION_SECRET) {
+            Set-Content -Path "build\activation_secret.txt" -Value $env:DSS_ACTIVATION_SECRET -Encoding ASCII
+            Write-Output "Activation protection: enabled"
+          } else {
+            Write-Output "Activation protection: disabled (add the DSS_ACTIVATION_SECRET repository secret to enable)"
+          }
+
       - name: Fetch portable LilyPond
         run: .\build\fetch_lilypond.ps1
 
