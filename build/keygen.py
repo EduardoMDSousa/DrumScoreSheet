@@ -25,12 +25,18 @@ def readSecret():
     env = os.environ.get("DSS_ACTIVATION_SECRET", "").strip()
     if env:
         return env
-    path = os.path.join(HERE, "activation_secret.txt")
-    if os.path.exists(path):
-        with open(path, "r", encoding="utf-8") as handle:
-            return handle.read().strip()
-    sys.exit("activation_secret.txt not found in build/ — create it with a "
-             "random secret first (see build/activation_secret.txt).")
+    folders = []
+    if getattr(sys, "frozen", False):
+        folders.append(os.path.dirname(os.path.abspath(sys.executable)))
+    folders.append(HERE)
+    folders.append(os.path.join(os.path.dirname(HERE), "build"))
+    for folder in folders:
+        path = os.path.join(folder, "activation_secret.txt")
+        if os.path.exists(path):
+            with open(path, "r", encoding="utf-8") as handle:
+                return handle.read().strip()
+    sys.exit("activation_secret.txt not found — place a copy next to "
+             "Keygen.exe (or in build/).")
 
 
 def main():

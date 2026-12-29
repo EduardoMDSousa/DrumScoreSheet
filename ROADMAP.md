@@ -122,6 +122,9 @@ $env:PYTHONPATH = "src"
   gitignored `src/DBActivationSecret.py`), unit tests in
   `src/test/testActivation.py`, documented in `BUILDING.md`. Rebuilt the
   installer (109.7 MB) with protection enabled.
+- Added standalone `build/Keygen.exe` (PyInstaller, reads
+  `activation_secret.txt` from its folder) and fixed `Run-Keygen.bat`
+  (it pointed to `src\keygen.py` instead of `build\keygen.py`).
 
 ## Pending / next steps
 

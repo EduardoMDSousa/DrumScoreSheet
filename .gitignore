@@ -23,6 +23,8 @@ lilypond-*/
 # Activation code protection: never commit the secret or the generated module
 build/activation_secret.txt
 src/DBActivationSecret.py
+build/Keygen.exe
+build/keygen_dist/
 
 # Folder synchronisation metadata (not source code)
 .sigma-folder.json
