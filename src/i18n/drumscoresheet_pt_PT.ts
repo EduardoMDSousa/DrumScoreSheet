@@ -6208,4 +6208,41 @@ p, li { white-space: pre-wrap; }
         <translation>Contagem de repetições</translation>
     </message>
 </context>
+<context>
+    <name>QActivationDialog</name>
+    <message>
+        <source>DrumScoreSheet activation</source>
+        <translation>Ativação do DrumScoreSheet</translation>
+    </message>
+    <message>
+        <source>DrumScoreSheet needs an activation code for this computer.
+
+1. Copy the computer code below and send it to the author.
+2. Type the activation code you receive back and press OK.</source>
+        <translation>O DrumScoreSheet precisa de um código de ativação para este computador.
+
+1. Copie o código do computador abaixo e envie-o ao autor.
+2. Escreva o código de ativação que receber e prima OK.</translation>
+    </message>
+    <message>
+        <source>Computer code:</source>
+        <translation>Código do computador:</translation>
+    </message>
+    <message>
+        <source>Copy computer code</source>
+        <translation>Copiar código do computador</translation>
+    </message>
+    <message>
+        <source>Activation code:</source>
+        <translation>Código de ativação:</translation>
+    </message>
+    <message>
+        <source>Activation</source>
+        <translation>Ativação</translation>
+    </message>
+    <message>
+        <source>The activation code is not valid for this computer.</source>
+        <translation>O código de ativação não é válido para este computador.</translation>
+    </message>
+</context>
 </TS>

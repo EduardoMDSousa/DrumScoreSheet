@@ -234,6 +234,15 @@ def main():
     # Install translation before any UI is created.
     from i18n.i18n import install_translator
     install_translator(app, language=language)
+
+    # Activation code (only enforced in packaged builds that include a secret).
+    import DBActivation
+    if DBActivation.isProtected() and not DBActivation.isActivated():
+        from GUI.QActivationDialog import QActivationDialog
+        activationDialog = QActivationDialog()
+        if not activationDialog.exec_():
+            sys.exit(0)
+
     import GUI.DBFonts
     import GUI.DBIcons
     import GUI.DBMainwindow

@@ -115,6 +115,13 @@ $env:PYTHONPATH = "src"
 - Documented the differences from DrumBurp (fork features): new
   `docs/wiki/Differences-from-DrumBurp.md`, linked from `docs/wiki/Home.md`,
   `docs/index.md` and `README.md`.
+- Repository published on GitHub (EduardoMDSousa/DrumScoreSheet), tag `v1.0.0`.
+- Added optional **activation code** protection (machine-bound):
+  `src/DBActivation.py`, `src/GUI/QActivationDialog.py`, `build/keygen.py`,
+  secret in gitignored `build/activation_secret.txt` (baked at build time into
+  gitignored `src/DBActivationSecret.py`), unit tests in
+  `src/test/testActivation.py`, documented in `BUILDING.md`. Rebuilt the
+  installer (109.7 MB) with protection enabled.
 
 ## Pending / next steps
 

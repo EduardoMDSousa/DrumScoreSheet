@@ -166,6 +166,22 @@ Write-Output "Compiling translations..."
 & $lrelease "$workspace_root\src\i18n\drumscoresheet_zh_TW.ts" -qm "$workspace_root\src\i18n\drumscoresheet_zh_TW.qm"
 & $lrelease "$workspace_root\src\i18n\drumscoresheet_pt_PT.ts" -qm "$workspace_root\src\i18n\drumscoresheet_pt_PT.qm"
 
+# Activation code protection: bake the secret (never committed) into the build.
+# Create build\activation_secret.txt (gitignored) with a random secret to enable
+# the activation dialog; without it the installer is built unprotected.
+$activation_secret_file = Join-Path $workspace_root "build\activation_secret.txt"
+$activation_module = Join-Path $workspace_root "src\DBActivationSecret.py"
+if (Test-Path $activation_secret_file) {
+    $activation_secret = (Get-Content $activation_secret_file -Raw).Trim()
+    if ($activation_secret) {
+        "ACTIVATION_SECRET = '$activation_secret'" | Set-Content -Path $activation_module -Encoding ASCII
+        Write-Output "Activation protection: enabled"
+    }
+} else {
+    Remove-Item $activation_module -ErrorAction SilentlyContinue
+    Write-Output "Activation protection: disabled (build\activation_secret.txt not found)"
+}
+
 & $python -m PyInstaller -w -D -y `
   --name $app_name `
   --hidden-import=PyQt5.QtCore `

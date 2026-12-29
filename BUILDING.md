@@ -69,6 +69,35 @@ $env:PYTHONPATH = "src"
 .\.venv\Scripts\python.exe -m unittest discover -s src\test
 ```
 
+## Activation code (optional)
+
+Packaged Windows builds can ask for an **activation code** bound to the
+computer. This is a deterrence against casual redistribution of the installer,
+not a technical guarantee: the source is GPLv3, so anyone can rebuild it.
+
+- `src/DBActivation.py` derives the code for a computer:
+  `HMAC-SHA256(ACTIVATION_SECRET, MachineGuid)[:8]` → `XXXX-XXXX`.
+- `build/activation_secret.txt` holds the secret. It is **never committed**
+  (`.gitignore`). The build script writes it into the gitignored
+  `src/DBActivationSecret.py` before PyInstaller runs:
+  - **secret file present** → installer is protected (the app shows
+    `QActivationDialog` on first start: the user sends the *computer code* and
+    receives an *activation code* back);
+  - **secret file missing** → installer is built unprotected (runs from source
+    are never protected).
+- Generate a user code:
+
+  ```powershell
+  .\.venv\Scripts\python.exe build\keygen.py 36C53410-C058-4113-BC55-9F658227D0B9
+  # 36C53410-C058-4113-BC55-9F658227D0B9 -> 9520-0D39
+  ```
+
+  (`build\keygen.py` with no arguments asks for the computer code; several
+  codes can be passed at once.)
+- The activation is stored in `QSettings` (`Activation/Code`) for the current
+  Windows user; reinstalling on the same computer keeps working with the same
+  code.
+
 ## Per-user vs all-users installer
 
 `build\DrumScoreSheet.nsi` builds a per-user installer

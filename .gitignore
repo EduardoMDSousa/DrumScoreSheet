@@ -19,3 +19,10 @@ artifacts/
 # Portable LilyPond distributions used when building the installer
 lilypond/
 lilypond-*/
+
+# Activation code protection: never commit the secret or the generated module
+build/activation_secret.txt
+src/DBActivationSecret.py
+
+# Folder synchronisation metadata (not source code)
+.sigma-folder.json
